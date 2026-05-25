@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginBottom="10dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#E6E6E6"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivVehicle"
+            android:layout_width="52dp"
+            android:layout_height="38dp"
+            android:contentDescription="Vehicle"
+            android:src="@android:drawable/ic_menu_directions"
+            android:tint="#E7B900"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvOrderTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:textColor="#1B1B1B"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/tvOrderPrice"
+            app:layout_constraintStart_toEndOf="@+id/ivVehicle"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Four Wheeler" />
+
+        <TextView
+            android:id="@+id/tvOrderPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#1B1B1B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvOrderTitle"
+            tools:text="Rs 229.0" />
+
+        <TextView
+            android:id="@+id/tvOrderMeta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#666666"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@+id/ivMenu"
+            app:layout_constraintStart_toStartOf="@+id/tvOrderTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvOrderTitle"
+            tools:text="05 Feb, 4:46 PM | Order ID: #ORD12345" />
+
+        <ImageView
+            android:id="@+id/ivMenu"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="More"
+            android:focusable="true"
+            android:padding="2dp"
+            android:src="@android:drawable/ic_menu_more"
+            app:layout_constraintBottom_toBottomOf="@+id/tvOrderMeta"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvOrderMeta" />
+
+        <TextView
+            android:id="@+id/tvPickup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="#222222"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvOrderMeta"
+            app:layout_constraintTop_toBottomOf="@+id/tvOrderMeta"
+            tools:text="Pickup: 741, Gumanwara" />
+
+        <TextView
+            android:id="@+id/tvDrop"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#222222"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvOrderMeta"
+            app:layout_constraintTop_toBottomOf="@+id/tvPickup"
+            tools:text="Drop: 00, Main Rd, Shivaji Nagar, Jhansi" />
+
+        <TextView
+            android:id="@+id/tvStatusChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_status_cancelled"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="CANCELLED"
+            android:textColor="#BB3A3A"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvDrop" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInvoice"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="90dp"
+            android:layout_height="36dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:text="Invoice"
+            android:textColor="#222222"
+            android:textSize="12sp"
+            app:strokeColor="#CFCFCF"
+            app:layout_constraintBottom_toBottomOf="@+id/tvStatusChip"
+            app:layout_constraintEnd_toStartOf="@+id/btnBookAgain"
+            app:layout_constraintTop_toTopOf="@+id/tvStatusChip" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBookAgain"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="124dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:text="Book Again"
+            android:textColor="#1E1E1E"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFD400"
+            app:layout_constraintBottom_toBottomOf="@+id/btnInvoice"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/btnInvoice" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>
