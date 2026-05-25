@@ -19,7 +19,7 @@ class MyOrdersActivity : AppCompatActivity() {
 
     private lateinit var rvOrders: RecyclerView
     private lateinit var orderAdapter: OrderAdapter
-    private var allOrders = listOf<Order>()
+    private var allOrders = mutableListOf<Order>()
     private var selectedTab = "All"
     private var currentQuery = ""
     private var selectedSort = SortType.NONE
@@ -38,7 +38,15 @@ class MyOrdersActivity : AppCompatActivity() {
                 Toast.makeText(this, "Invoice downloaded for #${order.id}", Toast.LENGTH_SHORT).show()
             },
             onBookAgainClick = { order ->
-                Toast.makeText(this, "Booked again: ${order.title}", Toast.LENGTH_SHORT).show()
+                val newOrder = order.copy(
+                    id = "ORD" + (System.currentTimeMillis() % 100000),
+                    dateTime = "Just now",
+                    isBookedAgain = true,
+                    status = "Completed"
+                )
+                allOrders.add(0, newOrder)
+                applyCurrentFilters()
+                Toast.makeText(this, "Booked again: ${newOrder.id}", Toast.LENGTH_SHORT).show()
             },
             onMoreClick = { order, action ->
                 Toast.makeText(this, "$action: #${order.id}", Toast.LENGTH_SHORT).show()
@@ -150,7 +158,7 @@ class MyOrdersActivity : AppCompatActivity() {
     }
 
     private fun loadMockData() {
-        allOrders = listOf(
+        allOrders = mutableListOf(
             Order(
                 id = "ORD12345",
                 title = "Four Wheeler",
@@ -189,6 +197,36 @@ class MyOrdersActivity : AppCompatActivity() {
                 pickupAddress = "332, Gumanwara",
                 dropAddress = "GC72+GGV, Kamrari, Madhya Pradesh",
                 status = "Completed",
+                isBookedAgain = false
+            ),
+            Order(
+                id = "ORD12349",
+                title = "Two Wheeler",
+                dateTime = "02 Feb, 1:15 PM",
+                price = "Rs 120.0",
+                pickupAddress = "Block C, Gandhi Nagar",
+                dropAddress = "City Center, Jhansi",
+                status = "Completed",
+                isBookedAgain = false
+            ),
+            Order(
+                id = "ORD12350",
+                title = "Four Wheeler",
+                dateTime = "31 Jan, 9:30 AM",
+                price = "Rs 850.0",
+                pickupAddress = "Medical College Rd",
+                dropAddress = "Railway Station, Jhansi",
+                status = "Completed",
+                isBookedAgain = true
+            ),
+            Order(
+                id = "ORD12351",
+                title = "Three Wheeler",
+                dateTime = "28 Jan, 11:20 AM",
+                price = "Rs 150.0",
+                pickupAddress = "Sadar Bazaar",
+                dropAddress = "Elite Crossing, Jhansi",
+                status = "Cancelled",
                 isBookedAgain = false
             )
         )
